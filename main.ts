@@ -317,7 +317,7 @@ function filtered(samples, width, height, bpp, choice) {
     const prev = y === 0 ? null : samples.subarray((y - 1) * stride, y * stride);
     const at = y * (stride + 1);
     if (typeof choice === 'number') {
-      raw[at] = ;
+      raw[at] = choice;
       filterRow(choice, cur, prev, bpp, raw.subarray(at + 1, at + 1 + stride));
       continue;
     }
@@ -327,7 +327,7 @@ function filtered(samples, width, height, bpp, choice) {
       filterRow(t, cur, prev, bpp, trials[t]);
       let cost;
       if (choice === 'minsum') cost = signedSum(trials[t]);
-      else if (choice === 'pairs') cost = pairsCost(trials[t], seen, ++stamp);  
+      else if (choice === 'pairs') cost = pairsCost(trials[t], seen, ++stamp);
       else if (choice === 'entropy') cost = entropyCost(trials[t]);
       else {
         bruteTrials[t].set(trials[t], 1);
